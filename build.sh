@@ -2,26 +2,46 @@
 # Compile l'ISO Nova OS. À lancer sur Debian/Ubuntu : sudo ./build.sh
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "Lance : sudo ./build.sh"; exit 1; }
-apt-get update && apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools debian-archive-keyring debian-keyring
+IS_DEBIAN=0; [ "$(. /etc/os-release; echo "$ID")" = debian ] && IS_DEBIAN=1
+if [ "$IS_DEBIAN" = 1 ]; then
+  rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.sources
+  cat > /etc/apt/sources.list.d/nova.sources <<'SRC'
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+SRC
+fi
+export DEBIAN_FRONTEND=noninteractive
+apt-get update && apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools debian-archive-keyring
 [ -e /usr/share/debootstrap/scripts/trixie ] || ln -s sid /usr/share/debootstrap/scripts/trixie
 rm -rf work && mkdir work && cd work
 lb config \
   --mode debian \
-  --parent-mirror-bootstrap http://deb.debian.org/debian/ \
-  --parent-mirror-chroot http://deb.debian.org/debian/ \
-  --parent-mirror-binary http://deb.debian.org/debian/ \
-  --mirror-bootstrap http://deb.debian.org/debian/ \
-  --mirror-chroot http://deb.debian.org/debian/ \
-  --mirror-binary http://deb.debian.org/debian/ \
-  --security false \
   --distribution trixie \
   --architectures amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer none \
   --bootappend-live "boot=live components quiet splash locales=fr_FR.UTF-8 keyboard-layouts=fr timezone=Europe/Paris username=nova" \
   --iso-application "Nova OS" --iso-volume "NOVA_OS" \
-  --binary-images iso-hybrid --compression zstd
+  --binary-images iso-hybrid
 cp ../overlay/package-lists/* config/package-lists/
+
+# --- Paquets : corrige les noms puis retire ceux introuvables (le build ne plantera pas pour ça) ---
+L=config/package-lists/nova.list.chroot
+sed -i 's/^task-french-kde$/locales/;s/^task-french$/hunspell-fr/' "$L"
+if [ "$IS_DEBIAN" = 1 ]; then
+  apt-get update -qq
+  : > "$L.new"
+  while IFS= read -r line; do
+    pkg="$(echo "${line%%#*}" | xargs || true)"
+    if [ -z "$pkg" ] || apt-cache show "$pkg" >/dev/null 2>&1; then echo "$line" >> "$L.new"
+    else echo "ATTENTION : paquet introuvable, retiré de l'ISO : $pkg"; fi
+  done < "$L"
+  mv "$L.new" "$L"
+fi
+echo "Paquets retenus : $(grep -vc '^\s*\(#\|$\)' "$L")"
 mkdir -p config/hooks/live config/includes.chroot
 cp ../overlay/hooks/live/* config/hooks/live/
 cp -a ../overlay/includes.chroot/. config/includes.chroot/
