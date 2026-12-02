@@ -2,9 +2,18 @@
 # Compile l'ISO Nova OS. À lancer sur Debian/Ubuntu : sudo ./build.sh
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "Lance : sudo ./build.sh"; exit 1; }
-apt-get update && apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+apt-get update && apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools debian-archive-keyring debian-keyring
+[ -e /usr/share/debootstrap/scripts/trixie ] || ln -s sid /usr/share/debootstrap/scripts/trixie
 rm -rf work && mkdir work && cd work
 lb config \
+  --mode debian \
+  --parent-mirror-bootstrap http://deb.debian.org/debian/ \
+  --parent-mirror-chroot http://deb.debian.org/debian/ \
+  --parent-mirror-binary http://deb.debian.org/debian/ \
+  --mirror-bootstrap http://deb.debian.org/debian/ \
+  --mirror-chroot http://deb.debian.org/debian/ \
+  --mirror-binary http://deb.debian.org/debian/ \
+  --security false \
   --distribution trixie \
   --architectures amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
