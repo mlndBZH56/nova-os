@@ -1,0 +1,8 @@
+#!/bin/bash
+# Mode performance / équilibré / économie : nova-boost [perf|balanced|save]
+case "${1:-perf}" in
+  perf)     powerprofilesctl set performance && echo "Mode performance activé" ;;
+  balanced) powerprofilesctl set balanced && echo "Mode équilibré activé" ;;
+  save)     powerprofilesctl set power-saver && echo "Mode économie activé" ;;
+  *) echo "Usage : nova-boost [perf|balanced|save]"; exit 1 ;;
+esac

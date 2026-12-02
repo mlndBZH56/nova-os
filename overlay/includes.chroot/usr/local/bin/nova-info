@@ -1,0 +1,5 @@
+#!/bin/bash
+fastfetch
+echo; echo "Swap/zram :"; zramctl 2>/dev/null
+echo; echo "Santé des disques :"
+for d in /dev/nvme?n1 /dev/sd?; do [ -e "$d" ] && sudo smartctl -H "$d" | grep -i "result"; done

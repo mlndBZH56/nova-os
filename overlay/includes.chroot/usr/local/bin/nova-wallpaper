@@ -1,0 +1,4 @@
+#!/bin/bash
+f=~/.config/nova-wallpaper-done
+[ -e "$f" ] && exit 0
+sleep 4; plasma-apply-wallpaperimage /usr/share/backgrounds/nova/nova.jpg && touch "$f"

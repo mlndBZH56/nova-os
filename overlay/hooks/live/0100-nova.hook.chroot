@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+echo "nova" > /etc/hostname
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Nova OS (Debian 13)"/;s/^NAME=.*/NAME="Nova OS"/' /etc/os-release || true
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+systemctl enable earlyoom irqbalance thermald power-profiles-daemon sddm ufw 2>/dev/null || true
+ufw default deny incoming || true
+ufw --force enable || true

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Écran de bienvenue au premier démarrage
+kdialog --title "Bienvenue sur Nova OS" --yesnocancel \
+"Nova OS, un système fait par IA, basé sur Debian et KDE Plasma.
+
+Commandes utiles dans le terminal :
+  nova-update : tout mettre à jour
+  nova-clean  : nettoyer le système
+  nova-boost  : mode performance (perf / balanced / save)
+  nova-info   : infos système et santé des disques
+
+Voulez-vous installer Nova OS sur le disque ?" \
+--yes-label "Installer" --no-label "Essayer" --cancel-label "Fermer"
+[ $? -eq 0 ] && pkexec calamares

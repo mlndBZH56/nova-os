@@ -1,0 +1,6 @@
+#!/bin/bash
+# Met à jour tout le système en une commande
+set -e
+echo "==> Paquets Debian"; sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y
+if command -v flatpak >/dev/null; then echo "==> Flatpak"; flatpak update -y; fi
+echo "Terminé."

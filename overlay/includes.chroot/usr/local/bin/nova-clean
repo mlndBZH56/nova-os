@@ -1,0 +1,8 @@
+#!/bin/bash
+# Nettoyage rapide : caches, anciens paquets, journaux
+echo "Espace avant :"; df -h / | tail -1
+sudo apt autoremove -y && sudo apt clean
+sudo journalctl --vacuum-size=100M
+command -v flatpak >/dev/null && flatpak uninstall --unused -y
+rm -rf ~/.cache/thumbnails/* 2>/dev/null
+echo "Espace après :"; df -h / | tail -1

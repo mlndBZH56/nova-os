@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenue Nova OS
+Exec=nova-welcome
+Icon=start-here-kde
+Categories=System;

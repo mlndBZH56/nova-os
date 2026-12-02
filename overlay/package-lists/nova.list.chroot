@@ -1,0 +1,89 @@
+# --- Base & bureau ---
+kde-plasma-desktop
+sddm
+task-french
+task-french-kde
+plasma-nm
+plasma-pa
+plasma-discover
+plasma-discover-backend-flatpak
+kdeconnect
+bluez
+pipewire-audio
+xdg-desktop-portal-kde
+# --- Apps KDE ---
+dolphin
+konsole
+kate
+okular
+gwenview
+ark
+spectacle
+kcalc
+filelight
+partitionmanager
+# --- Internet & bureautique ---
+firefox-esr
+firefox-esr-l10n-fr
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-l10n-fr
+thunderbird
+thunderbird-l10n-fr
+# --- Multimedia ---
+vlc
+ffmpeg
+yt-dlp
+# --- Performance & système ---
+systemd-zram-generator
+earlyoom
+irqbalance
+thermald
+power-profiles-daemon
+btop
+htop
+fastfetch
+timeshift
+bleachbit
+gparted
+smartmontools
+ufw
+gufw
+flatpak
+# --- Jeux ---
+gamemode
+mangohud
+# --- Outils dev / terminal ---
+git
+curl
+wget
+zsh
+micro
+neovim
+ripgrep
+fd-find
+bat
+fzf
+eza
+zoxide
+python3
+python3-pip
+build-essential
+# --- Polices & icônes ---
+fonts-inter
+fonts-firacode
+fonts-noto-color-emoji
+papirus-icon-theme
+# --- Firmware / microcode ---
+linux-image-amd64
+firmware-linux
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+intel-microcode
+amd64-microcode
+# --- Installateur ---
+calamares
+calamares-settings-debian
