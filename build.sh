@@ -16,6 +16,53 @@ cp ../overlay/package-lists/* config/package-lists/
 mkdir -p config/hooks/live config/includes.chroot
 cp ../overlay/hooks/live/* config/hooks/live/
 cp -a ../overlay/includes.chroot/. config/includes.chroot/
+# --- Fichiers cachés (dotfiles) recréés ici car perdus à l envoi sur GitHub ---
+SK=config/includes.chroot/etc/skel; mkdir -p $SK/.config/autostart
+cat > $SK/.zshrc <<'NOVAEOF'
+eval "$(zoxide init zsh)"
+alias ls='eza --icons' ll='eza -l --icons' cat='batcat' update='nova-update'
+alias fd='fdfind'
+fastfetch
+NOVAEOF
+cat > $SK/.config/kscreenlockerrc <<'NOVAEOF'
+[Daemon]
+Autolock=false
+NOVAEOF
+cat > $SK/.config/kdeglobals <<'NOVAEOF'
+[General]
+ColorScheme=BreezeDark
+[Icons]
+Theme=Papirus-Dark
+[KDE]
+LookAndFeelPackage=org.kde.breezedark.desktop
+AnimationDurationFactor=0.6
+NOVAEOF
+cat > $SK/.config/autostart/nova-welcome.desktop <<'NOVAEOF'
+[Desktop Entry]
+Type=Application
+Name=Bienvenue Nova OS
+Exec=nova-welcome
+Icon=start-here-kde
+Categories=System;
+NOVAEOF
+cat > $SK/.config/autostart/nova-wallpaper.desktop <<'NOVAEOF'
+[Desktop Entry]
+Type=Application
+Name=Nova wallpaper
+Exec=nova-wallpaper
+NOVAEOF
+cat > $SK/.config/kwinrc <<'NOVAEOF'
+[Compositing]
+LatencyPolicy=Low
+[Plugins]
+blurEnabled=true
+wobblywindowsEnabled=false
+NOVAEOF
+cat > $SK/.config/baloofilerc <<'NOVAEOF'
+[Basic Settings]
+Indexing-Enabled=false
+NOVAEOF
+chmod +x config/hooks/live/* config/includes.chroot/usr/local/bin/*
 lb build
 mv ./*.iso ../nova-os.iso
 echo "ISO prête : nova-os.iso"
